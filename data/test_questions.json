@@ -1,0 +1,82 @@
+[
+  {
+    "id": "T-MATH-001",
+    "question": "反向传播和梯度下降有什么关系？",
+    "expected_type": "数学推导",
+    "expected_agent": "数学推导 Agent",
+    "expected_knowledge_points": ["反向传播", "链式法则", "梯度下降"],
+    "check_points": ["区分反向传播和参数更新", "说明链式法则", "适合初学者"]
+  },
+  {
+    "id": "T-MATH-002",
+    "question": "为什么逻辑回归使用交叉熵损失？",
+    "expected_type": "数学推导",
+    "expected_agent": "数学推导 Agent",
+    "expected_knowledge_points": ["逻辑回归", "交叉熵", "损失函数"],
+    "check_points": ["先讲直觉", "给出交叉熵公式", "说明概率输出"]
+  },
+  {
+    "id": "T-CODE-001",
+    "question": "请手写 KNN 算法，并解释代码。",
+    "expected_type": "算法实现",
+    "expected_agent": "算法实现 Agent",
+    "expected_knowledge_points": ["KNN", "距离度量", "复杂度"],
+    "check_points": ["说明输入输出", "给出 Python 代码", "解释时间复杂度"]
+  },
+  {
+    "id": "T-CONCEPT-001",
+    "question": "Transformer 和 RNN 有什么区别？",
+    "expected_type": "概念辨析",
+    "expected_agent": "概念辨析 Agent",
+    "expected_knowledge_points": ["Transformer", "RNN", "Self-Attention"],
+    "check_points": ["说明并行能力差异", "说明长距离依赖", "使用表格对比"]
+  },
+  {
+    "id": "T-CONCEPT-002",
+    "question": "特征和特征空间分别是什么意思？",
+    "expected_type": "概念辨析",
+    "expected_agent": "概念辨析 Agent",
+    "expected_knowledge_points": ["特征", "特征空间", "机器学习"],
+    "check_points": ["举例说明特征", "说明特征向量", "联系分类或聚类任务"]
+  },
+  {
+    "id": "T-LLM-001",
+    "question": "如何写一个好的课程助教提示词？",
+    "expected_type": "大模型应用",
+    "expected_agent": "大模型与提示词 Agent",
+    "expected_knowledge_points": ["提示词", "角色设定", "输出格式"],
+    "check_points": ["包含角色", "包含任务约束", "包含输出格式"]
+  },
+  {
+    "id": "T-LLM-002",
+    "question": "大模型与生成式 AI 有什么关系？",
+    "expected_type": "大模型应用",
+    "expected_agent": "大模型与提示词 Agent",
+    "expected_knowledge_points": ["大模型", "生成式 AI", "RAG"],
+    "check_points": ["区分技术基础和应用类别", "说明教育风险", "提到 RAG 或审查"]
+  },
+  {
+    "id": "T-QUIZ-001",
+    "question": "我连续答错 Transformer 题目，请给我基础测验。",
+    "expected_type": "自适应测验",
+    "expected_agent": "测验生成 Agent",
+    "expected_knowledge_points": ["Transformer", "Self-Attention", "位置编码"],
+    "check_points": ["降低难度", "补前置知识", "生成基础题"]
+  },
+  {
+    "id": "T-DL-001",
+    "question": "深度学习为什么比传统机器学习更依赖表示学习？",
+    "expected_type": "概念辨析",
+    "expected_agent": "概念辨析 Agent",
+    "expected_knowledge_points": ["深度学习", "表示学习", "特征"],
+    "check_points": ["说明自动学习特征", "对比人工特征工程", "给出图像或文本例子"]
+  },
+  {
+    "id": "T-REVIEW-001",
+    "question": "如果 AI 助教回答了错误公式，系统应该如何处理？",
+    "expected_type": "概念辨析",
+    "expected_agent": "概念辨析 Agent",
+    "expected_knowledge_points": ["答案审查", "可靠性", "幻觉"],
+    "check_points": ["说明答案审查 Agent", "说明 RAG 约束", "说明修改建议"]
+  }
+]

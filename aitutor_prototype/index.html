@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AITutor 多智能体课程助教</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [["$", "$"], ["\\(", "\\)"]],
+          displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+        },
+        options: {
+          skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="项目状态">
+        <div class="brand-block">
+          <div class="brand-mark">AI</div>
+          <div>
+            <h1>AITutor</h1>
+            <p>《人工智能导论》课程导师组</p>
+          </div>
+        </div>
+
+        <section class="panel compact">
+          <h2>学习画像</h2>
+          <div class="profile-row">
+            <span>薄弱知识点</span>
+            <strong id="weakPoint">Self-Attention</strong>
+          </div>
+          <div class="profile-row">
+            <span>推荐路径</span>
+            <strong id="studyPath">Q/K/V → Attention → Transformer</strong>
+          </div>
+          <div class="meter" aria-label="掌握度">
+            <span style="width: 58%"></span>
+          </div>
+          <p class="hint">系统会根据问题类型和测验结果动态调整后续学习建议。</p>
+        </section>
+
+        <section class="panel compact">
+          <h2>Agent 状态</h2>
+          <div class="agent-list" id="agentList"></div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Multi-Agent Course Assistant</p>
+            <h2>课程问答与答辩演示原型</h2>
+          </div>
+          <div class="mode-tabs" role="tablist" aria-label="演示模式">
+            <button class="tab active" data-mode="qa" data-testid="tab-qa" type="button">问答</button>
+            <button class="tab" data-mode="quiz" data-testid="tab-quiz" type="button">测验</button>
+            <button class="tab" data-mode="graph" data-testid="tab-graph" type="button">图谱</button>
+            <button class="tab" data-mode="test" data-testid="tab-test" type="button">测试</button>
+          </div>
+        </header>
+
+        <section class="view active" id="qaView">
+          <div class="question-grid">
+            <section class="panel ask-panel">
+              <div class="panel-heading">
+                <h3>学生问题</h3>
+                <button class="icon-button" id="clearBtn" type="button" title="清空">↺</button>
+              </div>
+              <textarea id="questionInput" rows="7" placeholder="例如：Transformer 和 RNN 有什么区别？"></textarea>
+              <div class="suggestions" aria-label="示例问题">
+                <button type="button" data-question="为什么逻辑回归使用交叉熵损失？">交叉熵推导</button>
+                <button type="button" data-question="请手写 KNN 算法，并解释代码。">KNN 代码</button>
+                <button type="button" data-question="反向传播和梯度下降有什么关系？">反向传播</button>
+                <button type="button" data-question="如何写一个好的课程助教提示词？">提示词</button>
+                <button type="button" data-question="大模型与生成式 AI 有什么关系？">大模型</button>
+                <button type="button" data-question="我连续答错 Transformer 题目，请给我基础测验。">自适应测验</button>
+              </div>
+              <button class="primary-action" id="askBtn" type="button">提交给总导师 Agent</button>
+            </section>
+
+            <section class="panel routing-panel">
+              <h3>Supervisor 路由结果</h3>
+              <div class="route-card">
+                <span class="label">问题类型</span>
+                <strong id="routeType">等待输入</strong>
+              </div>
+              <div class="route-card">
+                <span class="label">知识点</span>
+                <strong id="routeKnowledge">-</strong>
+              </div>
+              <div class="route-card">
+                <span class="label">调用 Agent</span>
+                <strong id="routeAgent">-</strong>
+              </div>
+              <div class="route-card">
+                <span class="label">检索关键词</span>
+                <strong id="routeKeywords">-</strong>
+              </div>
+              <div class="route-card">
+                <span class="label">模拟 RAG 命中</span>
+                <strong id="routeRag">-</strong>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel answer-panel">
+            <div class="panel-heading">
+              <h3>最终教学反馈</h3>
+              <span class="review-badge" id="reviewBadge">等待审查</span>
+            </div>
+            <article id="answerBox" class="answer-box">
+              <p>输入问题后，系统会先识别知识点，再由总导师 Agent 调用数学推导、算法实现、概念辨析或测验生成 Agent，最后交给答案审查 Agent 检查。</p>
+            </article>
+          </section>
+
+          <section class="panel retrieval-panel">
+            <div class="panel-heading">
+              <h3>检索到的课程片段</h3>
+              <span class="hint">来自模拟课程知识库</span>
+            </div>
+            <div id="retrievalBox" class="retrieval-box">
+              <p>提交问题后，这里会显示 Graph-RAG 可使用的课程知识片段。</p>
+            </div>
+          </section>
+
+          <section class="panel log-panel">
+            <div class="panel-heading">
+              <h3>Agent 调用日志</h3>
+              <span class="hint">展示一次回答的内部协作过程</span>
+            </div>
+            <ol id="agentLog" class="agent-log">
+              <li>等待学生提交问题。</li>
+            </ol>
+          </section>
+        </section>
+
+        <section class="view" id="quizView">
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>自适应测验</h3>
+              <button class="primary-action small" id="generateQuizBtn" type="button">生成下一轮题目</button>
+            </div>
+            <p class="quiz-status" id="quizStatus">第 1 轮：基础概念检测</p>
+            <div class="quiz-grid" id="quizGrid"></div>
+          </section>
+        </section>
+
+        <section class="view" id="graphView">
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>课程知识图谱</h3>
+              <span class="hint">点击节点查看详情</span>
+            </div>
+            <div class="graph-controls" id="graphControls" aria-label="知识图谱筛选"></div>
+            <div class="graph-layout">
+              <div class="graph-wrap" id="graphWrap" aria-label="课程知识图谱"></div>
+              <aside class="graph-detail" id="graphDetail">
+                <h4>人工智能导论</h4>
+                <p>点击图谱中的节点，可以查看知识点类型、关联关系和课程助教中的用途。</p>
+                <div class="graph-stat" id="graphStat"></div>
+              </aside>
+            </div>
+            <div class="relation-list" id="relationList"></div>
+          </section>
+        </section>
+
+        <section class="view" id="testView">
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>系统测试问题集</h3>
+              <span class="hint">用于验证路由、知识点命中和回答质量</span>
+            </div>
+            <div class="eval-summary" id="evalSummary"></div>
+            <div class="test-grid" id="testGrid"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

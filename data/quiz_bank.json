@@ -1,0 +1,82 @@
+[
+  {
+    "question_id": "Q-DL-001",
+    "knowledge_point": "深度学习",
+    "bloom_level": "记忆",
+    "difficulty": "基础",
+    "question": "什么是深度学习？",
+    "answer": "深度学习是通过多层神经网络自动学习数据表示，并完成分类、生成、预测等任务的方法。"
+  },
+  {
+    "question_id": "Q-BP-001",
+    "knowledge_point": "反向传播",
+    "bloom_level": "理解",
+    "difficulty": "中等",
+    "question": "为什么说反向传播负责计算梯度，而不是直接更新参数？",
+    "answer": "反向传播利用链式法则计算每个参数对损失的梯度；参数更新由梯度下降、Adam 等优化算法根据梯度完成。"
+  },
+  {
+    "question_id": "Q-NN-001",
+    "knowledge_point": "神经网络",
+    "bloom_level": "理解",
+    "difficulty": "基础",
+    "question": "为什么神经网络需要激活函数？",
+    "answer": "激活函数引入非线性表达能力；如果没有激活函数，多层线性网络仍等价于单层线性变换。"
+  },
+  {
+    "question_id": "Q-FEAT-001",
+    "knowledge_point": "特征空间",
+    "bloom_level": "应用",
+    "difficulty": "基础",
+    "question": "请以垃圾邮件识别为例说明什么是特征和特征空间。",
+    "answer": "关键词频率、链接数量、发件人信誉等是特征；这些特征组成向量，所有可能向量构成特征空间。"
+  },
+  {
+    "question_id": "Q-KNN-001",
+    "knowledge_point": "KNN",
+    "bloom_level": "应用",
+    "difficulty": "中等",
+    "question": "给定一个新样本，KNN 如何完成分类？",
+    "answer": "计算新样本与训练集中所有样本的距离，选择最近的 K 个邻居，通过多数投票得到类别。"
+  },
+  {
+    "question_id": "Q-KNN-002",
+    "knowledge_point": "KNN",
+    "bloom_level": "分析",
+    "difficulty": "中等",
+    "question": "K 值过大和过小分别可能带来什么问题？",
+    "answer": "K 值过小容易受噪声影响，模型不稳定；K 值过大可能忽略局部结构，导致分类边界过于平滑。"
+  },
+  {
+    "question_id": "Q-TR-001",
+    "knowledge_point": "Transformer",
+    "bloom_level": "分析",
+    "difficulty": "提高",
+    "question": "比较 RNN 和 Transformer 在并行计算能力上的差异。",
+    "answer": "RNN 按时间步递归计算，后一步依赖前一步，难以并行；Transformer 使用 Self-Attention，可同时处理多个位置。"
+  },
+  {
+    "question_id": "Q-PROMPT-001",
+    "knowledge_point": "提示词",
+    "bloom_level": "创造",
+    "difficulty": "中等",
+    "question": "请设计一个让大模型扮演课程助教的提示词结构。",
+    "answer": "可包含角色、任务、课程上下文、回答步骤、输出格式和限制，例如要求先解释概念、再举例、最后出一道检测题。"
+  },
+  {
+    "question_id": "Q-LLM-001",
+    "knowledge_point": "大模型",
+    "bloom_level": "评价",
+    "difficulty": "中等",
+    "question": "为什么课程助教系统不能只依赖大模型直接回答？",
+    "answer": "大模型可能产生幻觉、超出课程范围或解释不稳定，因此需要 RAG 检索、知识图谱约束和答案审查。"
+  },
+  {
+    "question_id": "Q-GAI-001",
+    "knowledge_point": "生成式 AI",
+    "bloom_level": "评价",
+    "difficulty": "基础",
+    "question": "生成式 AI 在教育场景中有哪些优势和风险？",
+    "answer": "优势包括个性化讲解、快速反馈和内容生成；风险包括事实错误、过度依赖、偏见和替代学生思考。"
+  }
+]

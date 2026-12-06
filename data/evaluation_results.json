@@ -1,0 +1,82 @@
+[
+  {
+    "id": "T-MATH-001",
+    "actual_type": "数学推导",
+    "actual_agent": "数学推导 Agent",
+    "rag_hit": true,
+    "status": "通过",
+    "note": "可区分反向传播负责计算梯度、梯度下降负责更新参数。"
+  },
+  {
+    "id": "T-MATH-002",
+    "actual_type": "数学推导",
+    "actual_agent": "数学推导 Agent",
+    "rag_hit": true,
+    "status": "通过",
+    "note": "可命中交叉熵、逻辑回归、梯度相关知识片段。"
+  },
+  {
+    "id": "T-CODE-001",
+    "actual_type": "算法实现",
+    "actual_agent": "算法实现 Agent",
+    "rag_hit": true,
+    "status": "通过",
+    "note": "可输出 KNN 算法目标、代码与复杂度。"
+  },
+  {
+    "id": "T-CONCEPT-001",
+    "actual_type": "概念辨析",
+    "actual_agent": "概念辨析 Agent",
+    "rag_hit": true,
+    "status": "通过",
+    "note": "可比较 RNN 与 Transformer 的结构、并行能力和长距离依赖。"
+  },
+  {
+    "id": "T-CONCEPT-002",
+    "actual_type": "概念辨析",
+    "actual_agent": "概念辨析 Agent",
+    "rag_hit": true,
+    "status": "通过",
+    "note": "已补充特征、特征向量和特征空间的专门回答分支。"
+  },
+  {
+    "id": "T-LLM-001",
+    "actual_type": "大模型应用",
+    "actual_agent": "大模型与提示词 Agent",
+    "rag_hit": true,
+    "status": "通过",
+    "note": "可输出课程助教提示词结构和示例。"
+  },
+  {
+    "id": "T-LLM-002",
+    "actual_type": "大模型应用",
+    "actual_agent": "大模型与提示词 Agent",
+    "rag_hit": true,
+    "status": "通过",
+    "note": "可说明大模型、生成式 AI、RAG 和提示词之间的关系。"
+  },
+  {
+    "id": "T-QUIZ-001",
+    "actual_type": "自适应测验",
+    "actual_agent": "测验生成 Agent",
+    "rag_hit": true,
+    "status": "通过",
+    "note": "已将测验类关键词优先级放在 Transformer 概念辨析之前。"
+  },
+  {
+    "id": "T-DL-001",
+    "actual_type": "概念辨析",
+    "actual_agent": "概念辨析 Agent",
+    "rag_hit": true,
+    "status": "通过",
+    "note": "已补充深度学习与表示学习的专门回答分支。"
+  },
+  {
+    "id": "T-REVIEW-001",
+    "actual_type": "概念辨析",
+    "actual_agent": "概念辨析 Agent",
+    "rag_hit": true,
+    "status": "通过",
+    "note": "已补充答案审查、RAG 约束和错误修正流程。"
+  }
+]
